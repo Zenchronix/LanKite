@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="纸鸢快传 LanKite" Language="2052" Codepage="936"
+           Version="$(var.AppVersion)" Manufacturer="LanKite contributors"
+           UpgradeCode="5AA4EBA3-C18E-48E0-A573-A3BF92F114C8">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" SummaryCodepage="936" />
+    <MajorUpgrade DowngradeErrorMessage="已安装更高版本的纸鸢快传。" />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="LanKite.exe" SourceFile="$(var.InputDir)\LanKite.exe" />
+    <Property Id="ARPPRODUCTICON" Value="LanKite.exe" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/Zenchronix/LanKite" />
+    <Property Id="NETFRAMEWORKRELEASE">
+      <RegistrySearch Id="Framework4Full" Type="raw" Root="HKLM"
+                      Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" Name="Release" />
+    </Property>
+    <Condition Message="请先安装 Microsoft .NET Framework 4.8 或更高版本。">
+      Installed OR (NETFRAMEWORKRELEASE AND NETFRAMEWORKRELEASE &gt;= "#528040")
+    </Condition>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ProgramsDir" Name="Programs">
+          <Directory Id="INSTALLDIR" Name="LanKite">
+            <Component Id="AppFiles" Guid="FF15D493-FDFC-4929-80CF-8F81E62597A8">
+              <File Id="ProgramExe" Source="$(var.InputDir)\LanKite.exe" />
+              <File Id="QuickStart" Source="$(var.InputDir)\快速上手.txt" />
+              <File Id="License" Source="$(var.InputDir)\LICENSE" />
+              <Shortcut Id="LanKiteShortcut" Directory="ProgramMenuFolder" Name="纸鸢快传 LanKite"
+                        Target="[#ProgramExe]" Description="在同一局域网内互传文件"
+                        WorkingDirectory="INSTALLDIR" Icon="LanKite.exe" />
+              <RegistryValue Root="HKCU" Key="Software\LanKite\Installer" Name="Version" Type="string"
+                             Value="[ProductVersion]" KeyPath="yes" />
+              <RemoveFolder Id="RemoveAppDir" Directory="INSTALLDIR" On="uninstall" />
+              <RemoveFolder Id="RemoveEmptyProgramsDir" Directory="ProgramsDir" On="uninstall" />
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder" />
+    </Directory>
+    <Feature Id="LanKite" Title="纸鸢快传" Level="1">
+      <ComponentRef Id="AppFiles" />
+    </Feature>
+    <UIRef Id="WixUI_Minimal" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.InputDir)\license.rtf" />
+  </Product>
+</Wix>

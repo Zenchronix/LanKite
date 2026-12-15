@@ -1,8 +1,8 @@
 <p align="center"><img src="docs/kite.png" width="86" alt="纸鸢快传图标"></p>
 <h1 align="center">纸鸢快传 · LanKite</h1>
 <p align="center">同一个局域网，勾选收件人，拖一次就能发给大家。</p>
-<p align="center"><b>Windows 10 / 11</b>　·　免安装　·　无账号　·　MIT</p>
-<p align="center"><b><a href="https://github.com/Zenchronix/LanKite/releases/download/v1.0.1/LanKite-1.0.1-Windows.zip">下载 Windows 免安装版 v1.0.1</a></b>　·　<a href="https://github.com/Zenchronix/LanKite/releases/latest">最新版本</a>　·　<a href="https://github.com/Zenchronix/LanKite/releases/download/v1.0.1/LanKite-1.0.1-Windows.zip.sha256">SHA-256 校验文件</a></p>
+<p align="center"><b>Windows 10 / 11</b>　·　安装版与便携版　·　无账号　·　MIT</p>
+<p align="center"><b><a href="https://github.com/Zenchronix/LanKite/releases/download/v1.0.1/LanKite-1.0.1-Setup.msi">下载 Windows 安装包</a></b>　·　<a href="https://github.com/Zenchronix/LanKite/releases/download/v1.0.1/LanKite-1.0.1-Windows.zip">免安装 ZIP</a>　·　<a href="https://github.com/Zenchronix/LanKite/releases/latest">发布说明与校验文件</a></p>
 <p align="center"><a href="README.en.md">English</a>　·　<a href="#第一次使用">第一次使用</a>　·　<a href="#找不到对方">连接帮助</a>　·　<a href="#构建与测试">从源码构建</a></p>
 
 ![纸鸢快传多选与独立传输进度，示例数据](docs/multicast.png)
@@ -17,8 +17,8 @@
 ## 第一次使用
 
 1. 每台电脑都需要运行 Windows 10 或 11，安装 .NET Framework 4.8 或更新的 4.x 版本。
-2. 下载 [Windows 免安装包](https://github.com/Zenchronix/LanKite/releases/download/v1.0.1/LanKite-1.0.1-Windows.zip)。压缩包包含程序、快速上手和许可证。
-3. 右击压缩包，选「全部解压」，放在固定目录，例如「文档\LanKite」。双击 `LanKite.exe`。程序目前没有 Windows Authenticode 签名。请确认下载来源并核对发布包的 SHA-256。
+2. 下载 [Windows 安装包](https://github.com/Zenchronix/LanKite/releases/download/v1.0.1/LanKite-1.0.1-Setup.msi)，安装后从开始菜单打开「纸鸢快传」。安装程序仅为当前用户安装。也可下载 [免安装 ZIP](https://github.com/Zenchronix/LanKite/releases/download/v1.0.1/LanKite-1.0.1-Windows.zip)，全部解压到固定目录后双击 `LanKite.exe`。
+3. 两种版本均未进行 Windows 代码签名。请从项目 [Releases](https://github.com/Zenchronix/LanKite/releases/latest) 下载并用同名 `.sha256` 文件核对校验值。
 4. 确认昵称和接收文件夹，点「开始使用」。开启「附近可见」会向局域网广播昵称和设备指纹，关闭则暂停收发。需要检查程序位置或网络权限时，点「查看帮助」。
 5. 其他人也打开「附近可见」，在左侧勾选设备，拖入文件，核对收件人后发送。未配对时可通过对方「设置」中的指纹片段辅助确认。重要文件请先配对。
 
@@ -69,6 +69,7 @@ pwsh -NoProfile -STA -File .\build.ps1 -Test -Package
 ```
 
 - `bin\LanKite.exe` 为单文件程序，`bin\LanKite-1.0.1-Windows.zip` 是用户下载包，同目录有 SHA-256 校验文件。
+- 如需生成当前用户安装包，请将 [WiX Toolset 3.14.1](https://github.com/wixtoolset/wix3/releases/tag/wix3141rtm) 的 `wix314-binaries.zip` 解压到工具目录，执行 `pwsh -NoProfile -STA -File .\build-msi.ps1 -WixBin C:\Tools\wix`。将工具路径换为实际目录。安装包和校验文件也生成在 `bin` 下。
 - `-Test` 使用隔离的临时设备身份与回环地址，覆盖并发接收、配对权限、路径校验、冲突端口、首次引导、五目标群发、拒收及单独重试。界面预览使用演示数据。
 - 发版前建议用至少三台真实电脑测试自动发现、跨网卡连接、防火墙提示、群发与大文件。可在 [测试清单](docs/testing.md) 逐项核对。
 
