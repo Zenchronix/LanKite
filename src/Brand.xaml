@@ -1,0 +1,14 @@
+<Viewbox xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" Width="36" Height="36">
+ <Canvas Width="64" Height="64">
+  <Rectangle Width="64" Height="64" RadiusX="16" RadiusY="16">
+   <Rectangle.Fill><LinearGradientBrush StartPoint="0.2,0" EndPoint="0.8,1"><GradientStop Offset="0" Color="#4385FF"/><GradientStop Offset="1" Color="#1B40BC"/></LinearGradientBrush></Rectangle.Fill>
+  </Rectangle>
+  <Path Stroke="#F9FDFF" StrokeThickness="2.6" StrokeEndLineCap="Round" Data="M24,42 C23,53 10,39 10,52"/>
+  <Path Fill="#FFD17D" Data="M12,37 18,42 23,39 21,49 17,45 11,47 Z"/>
+  <Path Fill="#FAFEFF" Data="M40,7 L54,30 23,45 12,18 Z"/>
+  <Path Fill="#A1EFFF" Data="M40,7 L54,30 31,23 Z"/>
+  <Path Fill="#67BDFF" Data="M12,18 L31,23 23,45 Z"/>
+  <Path Fill="#DBF6FF" Data="M31,23 L54,30 23,45 Z"/>
+  <Path Stroke="#FFFFFF" StrokeThickness="1.8" Data="M40,8 L23,44 M13,18 L53,30"/>
+ </Canvas>
+</Viewbox>
