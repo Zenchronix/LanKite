@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -463,7 +463,7 @@ namespace LanKite
                     action.Click += (s, e) =>
                     {
                         if (p.Kind == "files")
-                            Explore(p.Location, true);
+                            Explore(p.Location, true, action);
                         else if (p.Kind == "text")
                         {
                             var body = new StackPanel();
