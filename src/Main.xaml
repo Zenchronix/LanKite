@@ -103,7 +103,7 @@
     </StackPanel>
    </Button>
    <Button x:Name="Inbox" Style="{StaticResource Link}" ToolTip="打开接收文件夹" Padding="9,0">
-    <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Fold}" Stroke="#50545C"/><TextBlock Text="接收文件夹" FontSize="12.5"/></StackPanel>
+    <StackPanel Orientation="Horizontal"><Path Style="{StaticResource Fold}" Stroke="#50545C"/><TextBlock x:Name="InboxLabel" Text="接收文件夹" FontSize="12.5"/></StackPanel>
    </Button>
    <Button x:Name="Setup" Style="{StaticResource Icon}" Content="&#xE713;" Margin="6,0" ToolTip="设置和已配对设备"/>
    <Rectangle Width="1" Height="15" Fill="#E5E6EA" Margin="6,0,12,0"/>
