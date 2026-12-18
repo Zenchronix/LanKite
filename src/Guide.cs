@@ -200,7 +200,7 @@ namespace LanKite
                 };
                 header.MouseLeftButtonDown += (s, e) => window.DragMove();
                 button("Help").Click += (s, e) => setPage(true);
-                button("Location").Click += (s, e) => Explore(ProgramFile, true);
+                button("Location").Click += (s, e) => Explore(ProgramFile, true, (Button)s);
                 button("OpenNetwork").Click += (s, e) => OpenSystem("ms-settings:network-status");
                 button("OpenFirewall").Click += (s, e) => OpenSystem("windowsdefender://network/");
                 refresh.Click += (s, e) => detect();

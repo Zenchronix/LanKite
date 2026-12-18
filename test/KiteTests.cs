@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Net;
 using System.Net.Sockets;
@@ -17,6 +17,18 @@ namespace LanKite
 {
     public partial class Desktop
     {
+        // Exercise the production click path without opening an Explorer window in the test suite.
+        public Button TestMissingLocation(string missingPath)
+        {
+            var button = ButtonOf("查看位置", "Link");
+            button.Click += (s, e) => Explore(missingPath, true, button);
+            for (int i = 0; i < 12; i++)
+                button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            if (openingFolders.Count != 1 || openingFolders.Values.Single().Next != null)
+                throw new Exception("Repeated requests were not coalesced");
+            return button;
+        }
+
         public void TestWelcome()
         {
             Welcome(true);
@@ -359,6 +371,7 @@ class KiteTests
                 peers.Add(nets[0].Probe("127.0.0.1", nets[i].ListenPort));
             }
 
+            Button missingButton = null;
             int stage = 0, count = 0;
             var clock = new DispatcherTimer
             {
@@ -485,6 +498,15 @@ class KiteTests
                     if (stage == 5)
                     {
                         Render(w, "compact");
+                        missingButton = desktop.TestMissingLocation(Path.Combine(root, "missing item, 已移走.txt"));
+                        Check(!missingButton.IsEnabled && (string)missingButton.Content == "定位中…", "immediate location feedback and duplicate suppression");
+                        stage = 6;
+                        return;
+                    }
+
+                    if (stage == 6 && missingButton.IsEnabled)
+                    {
+                        Check((string)missingButton.Content == "查看位置" && desktop.El<TextBlock>("ToastText").Text.Contains("移动或删除"), "missing file restores location button");
                         passed = true;
                         clock.Stop();
                         app.Shutdown();

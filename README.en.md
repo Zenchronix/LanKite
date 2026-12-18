@@ -4,7 +4,7 @@ Send files to one person or a group on the same local network. LanKite is a Wind
 
 ![A group transfer with separate progress for each recipient](docs/multicast.png)
 
-**[Windows installer](https://github.com/Zenchronix/LanKite/releases/download/v1.0.1/LanKite-1.0.1-Setup.msi)** · [Portable ZIP](https://github.com/Zenchronix/LanKite/releases/download/v1.0.1/LanKite-1.0.1-Windows.zip) · [Release notes and checksums](https://github.com/Zenchronix/LanKite/releases/latest)
+**[Windows installer](https://github.com/Zenchronix/LanKite/releases/download/v1.0.2/LanKite-1.0.2-Setup.msi)** · [Portable ZIP](https://github.com/Zenchronix/LanKite/releases/download/v1.0.2/LanKite-1.0.2-Windows.zip) · [Release notes and checksums](https://github.com/Zenchronix/LanKite/releases/latest)
 
 ## Quick start
 
