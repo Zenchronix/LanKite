@@ -1,10 +1,9 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using System.Diagnostics;
 using System.Runtime.InteropServices;
 using System.Reflection;
 using System.Windows;
@@ -421,37 +420,6 @@ namespace LanKite
             toastTimer.Start();
             if (tray != null && (!W.IsVisible || !W.IsActive || W.WindowState == WindowState.Minimized))
                 tray.ShowBalloonTip(3000, "纸鸢快传", msg, Forms.ToolTipIcon.Info);
-        }
-
-        void OpenInbox()
-        {
-            try
-            {
-                Directory.CreateDirectory(id.Pref.Folder);
-                Explore(id.Pref.Folder, false);
-            }
-            catch (Exception e)
-            {
-                Alert(Explain(e));
-            }
-        }
-
-        void Explore(string path, bool select)
-        {
-            try
-            {
-                if (!Directory.Exists(path) && !File.Exists(path))
-                {
-                    Alert("文件已移动或删除。");
-                    return;
-                }
-
-                Process.Start("explorer.exe", (select ? "/select," : "") + "\"" + path + "\"");
-            }
-            catch (Exception e)
-            {
-                Alert(Explain(e));
-            }
         }
 
         void NetInfo()
